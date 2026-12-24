@@ -1,167 +1,236 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>حسن تجه وحيدر سبطانه | المطعم</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial;background:#111;color:#fff}
-header{background:linear-gradient(135deg,#251c13,#111);text-align:center;padding:35px 15px;border-bottom:2px solid #c99a45}
-header h1{color:#e5b65d;font-size:30px;margin:5px}
-header p{color:#ddd}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:18px}
-nav button{background:#28231d;color:#e5b65d;border:1px solid #a77c35;padding:12px 18px;border-radius:25px;cursor:pointer}
-nav button:hover{background:#bd8b39;color:#111}
-.container{max-width:1100px;margin:auto;padding:15px}
-h2{color:#e5b65d;border-bottom:1px solid #604a2a;padding-bottom:10px}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.item{background:#201e1b;border:1px solid #393127;border-radius:14px;overflow:hidden}
-.item img{width:100%;height:155px;object-fit:cover}
-.info{padding:14px}
-.info h3{margin:0 0 8px}
-.price{color:#e9b956;font-weight:bold;margin:10px 0}
-.add{width:100%;background:#c99a45;border:0;padding:11px;border-radius:8px;font-weight:bold;cursor:pointer}
-.add:hover{background:#e6b95f}
-.cart{background:#201e1b;margin:25px auto;padding:20px;border-radius:15px;border:1px solid #80602e}
-.cart-row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #444;padding:10px 0}
-.cart-row button{background:#6d3028;color:white;border:0;padding:5px 10px;border-radius:5px}
-input,textarea{width:100%;padding:13px;margin:7px 0;background:#292725;color:white;border:1px solid #66543b;border-radius:8px;font-size:15px}
-.whatsapp{width:100%;background:#168b51;color:white;padding:15px;border:0;border-radius:9px;font-size:17px;font-weight:bold;cursor:pointer;margin-top:12px}
-footer{text-align:center;color:#aaa;padding:25px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطعم حيدر</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #2a2f3a;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    header {
+      background: #14171d;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 16px;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { font-size: 1.25rem; font-weight: 800; color: var(--accent); margin: 0 0 10px; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    input, select {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.95rem; flex: 1; min-width: 150px;
+    }
+    .container { max-width: 960px; margin: 18px auto; padding: 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .tag { font-size: 0.8rem; color: var(--accent); font-weight: 700; }
+    .title { font-size: 1.05rem; font-weight: 700; margin: 2px 0; }
+    .price { font-weight: 800; color: #fff; }
+    .btn {
+      background: var(--accent); color: #111; border: none; border-radius: 10px;
+      padding: 10px 12px; font-weight: 800; cursor: pointer; width: 100%;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .cart-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #14171d; border-top: 1px solid var(--border);
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 30;
+    }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50;
+    }
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      width: 100%; max-width: 460px; padding: 18px; max-height: 90vh; overflow-y: auto;
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .qty-btn { background: var(--border); color: var(--text); border: none; border-radius: 6px; width: 28px; height: 28px; cursor: pointer; font-weight: 700; }
+    .field { margin: 10px 0; }
+    .field label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    .field input { width: 100%; }
+  </style>
 </head>
 <body>
+  <header>
+    <h1 class="brand">مطعم حيدر</h1>
+    <div class="controls">
+      <input id="searchInput" type="search" placeholder="ابحث عن وجبة..." />
+      <select id="categorySelect">
+        <option value="all">كل الأقسام</option>
+        <option value="مشويات">مشويات</option>
+        <option value="سندويشات">سندويشات</option>
+        <option value="مشروبات">مشروبات</option>
+      </select>
+    </div>
+  </header>
 
-<header>
-<h1>حسن تجه وحيدر سبطانه</h1>
-<p>أطيب المأكولات وأحلى الأجواء.. نورتونا</p>
-</header>
+  <main class="container">
+    <div id="menuGrid" class="grid"></div>
+  </main>
 
-<nav>
-<button onclick="show('all')">الكل</button>
-<button onclick="show('food')">الأكلات</button>
-<button onclick="show('app')">المقبلات</button>
-<button onclick="show('drink')">المشروبات</button>
-<button onclick="show('offers')">العروض</button>
-</nav>
+  <div class="cart-bar">
+    <div>
+      <strong id="cartCount">السلة: 0</strong>
+      <div id="cartTotal" style="color: var(--accent); font-weight: 800;">0 د.ع</div>
+    </div>
+    <button class="btn" style="width: auto; padding: 10px 20px;" onclick="openCart()">عرض الطلب</button>
+  </div>
 
-<main class="container">
-<h2 id="heading">قائمة الطعام</h2>
-<div class="menu" id="menu"></div>
+  <div id="cartModal" class="modal-bg" onclick="if(event.target===this) closeCart()">
+    <div class="modal">
+      <h2 style="margin-top: 0;">سلة الطلبات</h2>
+      <div id="cartItems"></div>
+      <div class="field">
+        <label>الاسم</label>
+        <input id="customerName" type="text" placeholder="اكتب اسمك" />
+      </div>
+      <div class="field">
+        <label>العنوان / المنطقة</label>
+        <input id="customerAddress" type="text" placeholder="مثال: الكرادة، شارع..." />
+      </div>
+      <div style="display: flex; gap: 8px; margin-top: 14px;">
+        <button class="btn" onclick="sendWhatsApp()">اطلب الآن عبر واتساب</button>
+        <button class="btn" style="background: var(--border); color: var(--text); width: auto;" onclick="closeCart()">إغلاق</button>
+      </div>
+    </div>
+  </div>
 
-<section class="cart">
-<h2>🛒 سلة طلباتك</h2>
-<div id="cart">لم تضف أي طلب بعد.</div>
-<h3 id="total">المجموع: 0 د.ع</h3>
+  <script>
+    // غيّر الرقم إلى رقم واتساب المطعم بالصيغة الدولية بدون أصفار البداية
+    const WHATSAPP_NUMBER = "9647700000000";
 
-<h2>معلومات التوصيل والطلب</h2>
-<input id="name" placeholder="اسم الزبون">
-<input id="phone" placeholder="رقم هاتفك">
-<input id="address" placeholder="عنوان التوصيل">
-<textarea id="notes" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+    const menuItems = [
+      { id: 1, name: "تكة لحم", category: "مشويات", price: 8000 },
+      { id: 2, name: "كباب عراقي", category: "مشويات", price: 7500 },
+      { id: 3, name: "لفة كص دجاج", category: "سندويشات", price: 4000 },
+      { id: 4, name: "برغر لحم خاص", category: "سندويشات", price: 5500 },
+      { id: 5, name: "بيبسي بارد", category: "مشروبات", price: 1000 },
+      { id: 6, name: "لبن عيران", category: "مشروبات", price: 1500 }
+    ];
 
-<button class="whatsapp" onclick="sendOrder()">
-اطلب الآن عبر واتساب
-</button>
-</section>
-</main>
+    let cart = {};
 
-<footer>
-<p>حسن تجه وحيدر سبطانه © 2026</p>
-<p>شكراً لاختياركم مطعمنا ❤️</p>
-</footer>
+    function formatIQD(num) {
+      return num.toLocaleString("ar-IQ") + " د.ع";
+    }
 
-<script>
-const products=[
-{name:"كباب عراقي",price:7000,cat:"food",img:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500"},
-{name:"دجاج مشوي",price:8000,cat:"food",img:"https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=500"},
-{name:"برغر لحم",price:6000,cat:"food",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500"},
-{name:"شاورما دجاج",price:5000,cat:"food",img:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=500"},
-{name:"بيتزا",price:9000,cat:"food",img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500"},
-{name:"برياني دجاج",price:7500,cat:"food",img:"https://images.unsplash.com/photo-1563379091339-03246963d96c?w=500"},
-{name:"حمص",price:2500,cat:"app",img:"https://images.unsplash.com/photo-1577906096429-f73c2c312435?w=500"},
-{name:"سلطة خضراء",price:2000,cat:"app",img:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500"},
-{name:"بطاطا مقلية",price:2500,cat:"app",img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500"},
-{name:"بيبسي",price:1000,cat:"drink",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500"},
-{name:"عصير برتقال",price:2500,cat:"drink",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500"},
-{name:"ماء",price:500,cat:"drink",img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=500"},
-{name:"وجبة عائلية",price:20000,cat:"offers",img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=500"},
-{name:"عرض برغر + بيبسي",price:6500,cat:"offers",img:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=500"}
-];
+    function renderMenu() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categorySelect").value;
+      const grid = document.getElementById("menuGrid");
 
-let cart={};
+      const filtered = menuItems.filter(item =>
+        (cat === "all" || item.category === cat) &&
+        item.name.toLowerCase().includes(q)
+      );
 
-const money=n=>n.toLocaleString("en-US")+" د.ع";
+      grid.innerHTML = filtered.map(item => `
+        <div class="card">
+          <div>
+            <div class="tag">${item.category}</div>
+            <div class="title">${item.name}</div>
+            <div class="price">${formatIQD(item.price)}</div>
+          </div>
+          <button class="btn" onclick="addToCart(${item.id})">أضف إلى السلة</button>
+        </div>
+      `).join("");
+    }
 
-function show(category){
-const menu=document.getElementById("menu");
-menu.innerHTML="";
-products.filter(p=>category==="all"||p.cat===category).forEach(p=>{
-let index=products.indexOf(p);
-menu.innerHTML+=`
-<div class="item">
-<img src="${p.img}" alt="${p.name}" loading="lazy">
-<div class="info">
-<h3>${p.name}</h3>
-<div class="price">${money(p.price)}</div>
-<button class="add" onclick="add(${index})">إضافة إلى السلة +</button>
-</div></div>`;
-});
-}
-function add(i){
-cart[i]=(cart[i]||0)+1;
-renderCart();
-}
-function change(i,n){
-cart[i]+=n;
-if(cart[i]<=0)delete cart[i];
-renderCart();
-}
-function renderCart(){
-let html="",total=0;
-for(let i in cart){
-let p=products[i],q=cart[i];
-total+=p.price*q;
-html+=`<div class="cart-row">
-<span>${p.name} × ${q}</span>
-<strong>${money(p.price*q)}</strong>
-<span>
-<button onclick="change(${i},-1)">−</button>
-<button onclick="change(${i},1)">+</button>
-</span></div>`;
-}
-document.getElementById("cart").innerHTML=html||"لم تضف أي طلب بعد.";
-document.getElementById("total").innerText="المجموع: "+money(total);
-}
-function sendOrder(){
-let name=document.getElementById("name").value.trim();
-let phone=document.getElementById("phone").value.trim();
-let address=document.getElementById("address").value.trim();
-let notes=document.getElementById("notes").value.trim();
-if(!Object.keys(cart).length)return alert("أضف وجبة إلى السلة أولاً");
-if(!name||!phone||!address)return alert("يرجى كتابة الاسم ورقم الهاتف والعنوان");
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartBar();
+    }
 
-let total=0;
-let message="🍽️ طلب جديد - حسن تجه وحيدر سبطانه\n\n";
-message+="👤 الاسم: "+name+"\n";
-message+="📞 الهاتف: "+phone+"\n";
-message+="📍 العنوان: "+address+"\n\n";
-message+="📋 تفاصيل الطلب:\n";
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateCartBar();
+      renderCartItems();
+    }
 
-for(let i in cart){
-let p=products[i],q=cart[i];
-total+=p.price*q;
-message+="• "+p.name+" × "+q+" = "+money(p.price*q)+"\n";
-}
-message+="\n💰 المجموع: "+money(total);
-message+="\n📝 ملاحظات: "+(notes||"لا توجد");
-message+="\n\nيرجى تأكيد الطلب، شكراً لكم ❤️";
+    function updateCartBar() {
+      let count = 0, total = 0;
+      for (const [id, qty] of Object.entries(cart)) {
+        const item = menuItems.find(m => m.id === Number(id));
+        if (item) { count += qty; total += item.price * qty; }
+      }
+      document.getElementById("cartCount").textContent = `السلة: ${count}`;
+      document.getElementById("cartTotal").textContent = formatIQD(total);
+    }
 
-window.open("https://wa.me/9647715783244?text="+encodeURIComponent(message),"_blank");
-}
-show("all");
-</script>
+    function openCart() {
+      renderCartItems();
+      document.getElementById("cartModal").style.display = "flex";
+    }
+
+    function closeCart() {
+      document.getElementById("cartModal").style.display = "none";
+    }
+
+    function renderCartItems() {
+      const box = document.getElementById("cartItems");
+      const entries = Object.entries(cart);
+      if (!entries.length) {
+        box.innerHTML = '<p style="color: var(--muted);">السلة فارغة.</p>';
+        return;
+      }
+      let total = 0;
+      box.innerHTML = entries.map(([id, qty]) => {
+        const item = menuItems.find(m => m.id === Number(id));
+        const sub = item.price * qty;
+        total += sub;
+        return `
+          <div class="row">
+            <div>
+              <div><strong>${item.name}</strong></div>
+              <small style="color: var(--muted);">${formatIQD(sub)}</small>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+              <span>${qty}</span>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("") + `<div style="margin-top:10px; font-weight:800; color:var(--accent);">المجموع: ${formatIQD(total)}</div>`;
+    }
+
+    function sendWhatsApp() {
+      const entries = Object.entries(cart);
+      if (!entries.length) return alert("أضف وجبة واحدة على الأقل.");
+      const name = document.getElementById("customerName").value.trim() || "غير محدد";
+      const addr = document.getElementById("customerAddress").value.trim() || "غير محدد";
+
+      let total = 0;
+      let lines = ["طلب جديد من مطعم حيدر:", ""];
+      for (const [id, qty] of entries) {
+        const item = menuItems.find(m => m.id === Number(id));
+        const sub = item.price * qty;
+        total += sub;
+        lines.push(`• ${item.name} × ${qty} = ${formatIQD(sub)}`);
+      }
+      lines.push("", `المجموع: ${formatIQD(total)}`, `الاسم: ${name}`, `العنوان: ${addr}`);
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderMenu);
+    document.getElementById("categorySelect").addEventListener("change", renderMenu);
+    renderMenu();
+    updateCartBar();
+  </script>
 </body>
 </html>
